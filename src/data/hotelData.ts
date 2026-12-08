@@ -88,7 +88,7 @@ export const HOTEL_DATA: {
         "Crisp, restful accommodation along Michael Okpara Street featuring silent split AC, high-speed fiber Wi-Fi, smart TV, and 24/7 uninterrupted power.",
       amenities: ["24/7 Power", "Fiber Wi-Fi", "Work Desk", "Complimentary Breakfast"],
       image:
-        "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85",
+        "/images/Standard-Classic-Room.jpeg",
     },
     {
       id: "main-executive",
@@ -104,7 +104,7 @@ export const HOTEL_DATA: {
         "Designed for corporate travelers and diplomats needing generous workspace, plush king bedding, and rapid access to Abuja’s Central Business District.",
       amenities: ["King Bed", "Executive Desk", "24/7 Room Service", "Gated Valet Parking"],
       image:
-        "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85",
+        "/images/Executive-Business-Room.jpeg",
     },
     {
       id: "main-royal",
@@ -125,7 +125,7 @@ export const HOTEL_DATA: {
         "Airport Protocol Option",
       ],
       image:
-        "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85",
+        "/images/Royal-Diplomatic-Suite.jpeg",
     },
     {
       id: "annex-deluxe",
@@ -182,15 +182,15 @@ export const HOTEL_DATA: {
     { id: "airport", label: "ABV Airport", shortLabel: "ABV AIRPORT" },
   ],
   images: {
-    hero: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85",
+    hero: "/images/hero-main-hotel-twilight.jpeg",
     editorial:
       "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=400&q=80",
     events:
       "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1800&q=85",
     lounge:
-      "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85",
+      "/images/lounge.jpeg",
     mainProperty:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      "/images/main-property.jpeg",
     annexProperty:
       "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80",
     elegantRooms:
