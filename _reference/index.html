@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Ibro Hotel &amp; Annex — Wuse Zone 5 / Jabi, Abuja</title>
+
+  <!-- Google Fonts: Montserrat (Headers & Display) & Karla (Body Copy & UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Montserrat"', 'system-ui', 'sans-serif'],
+            sans: ['"Karla"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            eclipse: {
+              void: '#0F0E47',
+              twilight: '#272757',
+              slate: '#505081',
+              mist: '#8686AC',
+              daylight: '#F6F6FB',
+            },
+          },
+          transitionTimingFunction: {
+            architectural: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --color-eclipse-void: #0F0E47;
+      --color-eclipse-twilight: #272757;
+      --color-eclipse-slate: #505081;
+      --color-eclipse-mist: #8686AC;
+      --color-eclipse-daylight: #F6F6FB;
+      --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      font-family: 'Karla', system-ui, sans-serif;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Montserrat', system-ui, sans-serif !important;
+      letter-spacing: -0.025em;
+    }
+
+    body {
+      background-color: #F6F6FB;
+      color: #0F0E47;
+      overflow-x: hidden;
+    }
+
+    /* 1. Hero 1.2s Blur-to-Sharp Entrance */
+    @keyframes heroBlurToSharp {
+      0% {
+        transform: scale(1.16);
+        filter: blur(12px);
+        opacity: 0.72;
+      }
+      100% {
+        transform: scale(1.12);
+        filter: blur(0px);
+        opacity: 1;
+      }
+    }
+
+    .hero-bg-sharp {
+      animation: heroBlurToSharp 1.2s var(--ease-arch) forwards;
+      will-change: transform, filter;
+    }
+
+    /* Staggered Hero Elements on Load */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s var(--ease-arch), transform 0.8s var(--ease-arch);
+    }
+    .hero-stagger.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 2. Directional & Slide-Up Scroll Reveals */
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity 0.8s var(--ease-arch), transform 0.8s var(--ease-arch);
+    }
+    .reveal-left.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(36px);
+      transition: opacity 0.8s var(--ease-arch), transform 0.8s var(--ease-arch);
+    }
+    .reveal-right.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--ease-arch), transform 0.75s var(--ease-arch);
+    }
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. Tactile Hover Zoom for Numbered 01/02/03 Cards & 3-Card Feature Row */
+    .pillar-zoom-card {
+      transition: transform 450ms var(--ease-arch), box-shadow 450ms var(--ease-arch), border-color 450ms var(--ease-arch);
+      will-change: transform;
+    }
+    .pillar-zoom-card:hover {
+      transform: translateY(-6px) scale(1.035);
+      box-shadow: 0 24px 48px -12px rgba(15, 14, 71, 0.35), 0 0 24px rgba(134, 134, 172, 0.42);
+    }
+
+    /* 4. Location Distance Cards (7 Minutes / 10 Minutes / 30 Minutes) Scale-Up + Glowing Blue Eclipse Edges */
+    .distance-glow-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid rgba(80, 80, 129, 0.35);
+      transition: transform 380ms var(--ease-arch), box-shadow 380ms var(--ease-arch), border-color 380ms var(--ease-arch), background-color 380ms var(--ease-arch);
+      will-change: transform, box-shadow;
+    }
+    .distance-glow-card:hover,
+    .distance-glow-card:focus-within {
+      transform: scale(1.06) translateY(-4px);
+      border-color: #8686AC;
+      background-color: #FFFFFF;
+      box-shadow:
+        0 0 22px rgba(134, 134, 172, 0.65),
+        0 0 42px rgba(80, 80, 129, 0.42),
+        inset 0 0 14px rgba(134, 134, 172, 0.24);
+    }
+
+    /* 5. Static Image Hover Zoom Wrapper */
+    .img-zoom-frame {
+      overflow: hidden;
+    }
+    .img-zoom-frame img {
+      transition: transform 650ms var(--ease-arch);
+      will-change: transform;
+    }
+    .group:hover .img-zoom-frame img,
+    .img-zoom-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    /* 6. Smooth Branch Switch Crossfade */
+    .branch-fade {
+      transition: opacity 260ms var(--ease-arch), transform 260ms var(--ease-arch);
+    }
+    .branch-fade.is-switching {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+
+    /* 7. Continuous 3D Rotating Room Cylinder Carousel */
+    .carousel-3d-stage {
+      perspective: 1400px;
+      perspective-origin: 50% 48%;
+      height: 430px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .carousel-3d-ring {
+      width: 270px;
+      height: 360px;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    @media (min-width: 640px) {
+      .carousel-3d-stage {
+        height: 465px;
+      }
+      .carousel-3d-ring {
+        width: 305px;
+        height: 395px;
+      }
+    }
+
+    .carousel-3d-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      backface-visibility: visible;
+      box-shadow: 0 25px 50px -12px rgba(15, 14, 71, 0.55);
+      border: 1.5px solid rgba(134, 134, 172, 0.45);
+      transition: box-shadow 350ms var(--ease-arch), border-color 350ms var(--ease-arch);
+      cursor: pointer;
+    }
+
+    .carousel-3d-card:hover {
+      border-color: #8686AC;
+      box-shadow: 0 0 32px rgba(134, 134, 172, 0.65), 0 30px 60px -10px rgba(15, 14, 71, 0.72);
+    }
+
+    /* 8. Full-Screen Hover / Touch Expand Overlay */
+    #roomFullscreenOverlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 360ms var(--ease-arch), visibility 360ms var(--ease-arch);
+    }
+    #roomFullscreenOverlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    #roomFullscreenCard {
+      transform: scale(0.92);
+      transition: transform 420ms var(--ease-arch);
+    }
+    #roomFullscreenOverlay.is-open #roomFullscreenCard {
+      transform: scale(1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0F0E47;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #505081;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8686AC;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-bg-sharp,
+      .hero-stagger,
+      .reveal-left,
+      .reveal-right,
+      .reveal-up,
+      .pillar-zoom-card,
+      .distance-glow-card,
+      .img-zoom-frame img,
+      .branch-fade {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased bg-eclipse-daylight text-eclipse-void selection:bg-eclipse-mist selection:text-eclipse-void">
+
+  <!-- =====================================================================
+       1. ARCHITECTURAL HERO SECTION (MINIMAL COPY, SINGLE ADDRESS, MULTI-LAYER PARALLAX)
+       ===================================================================== -->
+  <div class="px-3 pt-3 sm:px-5 sm:pt-5 bg-eclipse-daylight">
+    <section id="top" class="relative h-[92vh] min-h-[640px] max-h-[920px] w-full overflow-hidden rounded-[28px] sm:rounded-[36px] bg-eclipse-void flex flex-col justify-between shadow-2xl border border-eclipse-slate/45">
+      
+      <!-- Parallax Layer 1: Background Lobby Image (0.34x scroll speed + 1.2s blur-to-sharp) -->
+      <div id="heroParallaxBg" class="absolute inset-0 z-0 pointer-events-none">
+        <img
+          src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=2000&q=85"
+          onerror="this.src='https://placehold.co/1920x1080/0F0E47/FFFFFF?text=Grand+Ibro+Hotel+%26+Annex'"
+          alt="Grand Ibro Hotel & Annex Luxury Lobby in Wuse Zone 5, Abuja"
+          class="hero-bg-sharp h-full w-full object-cover object-center opacity-50 scale-[1.12]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-eclipse-void/85 via-eclipse-twilight/55 to-eclipse-void/95"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-eclipse-void/92 via-eclipse-twilight/45 to-transparent"></div>
+      </div>
+
+      <!-- Parallax Layer 2: Subtle Giant Architectural Watermark (0.18x scroll speed) -->
+      <div id="heroParallaxWatermark" class="pointer-events-none absolute inset-x-0 top-[20%] z-0 flex justify-center select-none overflow-hidden">
+        <span class="font-display font-extrabold text-[15vw] text-white/[0.06] leading-none whitespace-nowrap tracking-tight">
+          GRAND IBRO
+        </span>
+      </div>
+
+      <!-- Clean Minimal Top Navbar -->
+      <header data-hero-stagger="0" class="hero-stagger relative z-30 pt-5 sm:pt-7 px-5 sm:px-10">
+        <nav class="mx-auto max-w-7xl flex items-center justify-between gap-4">
+          <!-- Brand Wordmark in Montserrat -->
+          <a href="#top" class="flex flex-col leading-none group">
+            <span class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+              GRAND IBRO
+            </span>
+            <span class="text-[9px] font-bold tracking-[0.34em] text-eclipse-mist uppercase mt-1">
+              HOTEL &amp; ANNEX
+            </span>
+          </a>
+
+          <!-- Centered Clean Nav Links -->
+          <div class="hidden md:flex items-center gap-8 text-xs font-bold tracking-wider uppercase text-white/85">
+            <a href="#rooms" class="hover:text-eclipse-mist transition-colors">Rooms</a>
+            <a href="#locations" class="hover:text-eclipse-mist transition-colors">Locations</a>
+            <a href="#amenities" class="hover:text-eclipse-mist transition-colors">Amenities</a>
+            <a href="#contact" class="hover:text-eclipse-mist transition-colors">Contact</a>
+          </div>
+
+          <!-- Right Controls: Locations Switcher Pill + Reserve CTA -->
+          <div class="flex items-center gap-2.5 sm:gap-3.5">
+            <div class="hidden sm:inline-flex items-center rounded-full border border-eclipse-slate/60 bg-eclipse-twilight/80 p-1 backdrop-blur-md">
+              <button
+                type="button"
+                id="navLocMain"
+                onclick="setActiveBranch('main')"
+                class="rounded-full px-3.5 py-1 text-[11px] font-bold transition-all cursor-pointer bg-eclipse-mist text-eclipse-void"
+              >
+                Main
+              </button>
+              <button
+                type="button"
+                id="navLocAnnex"
+                onclick="setActiveBranch('annex')"
+                class="rounded-full px-3.5 py-1 text-[11px] font-bold transition-all cursor-pointer text-white/80 hover:text-white"
+              >
+                Annex
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="openBookingModal()"
+              class="rounded-full bg-eclipse-mist hover:bg-white text-eclipse-void font-bold text-xs px-5 py-2.5 shadow-lg transition-all flex items-center gap-2 cursor-pointer"
+            >
+              <span>Reserve</span>
+              <span aria-hidden="true">&#8599;</span>
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Parallax Layer 3: Center-Left Montserrat Headline & Bottom Row (-0.08x scroll speed) -->
+      <div id="heroParallaxFg" class="relative z-20 mx-auto w-full max-w-7xl px-5 sm:px-10 pb-6 sm:pb-10 flex-1 flex flex-col justify-between pt-6 sm:pt-10">
+        
+        <!-- Middle-Left Display Typography Block -->
+        <div class="my-auto max-w-4xl">
+          <p data-hero-stagger="1" class="hero-stagger text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-eclipse-mist mb-3">
+            WUSE ZONE 5 &bull; ABUJA
+          </p>
+
+          <h1 data-hero-stagger="2" class="hero-stagger font-display font-extrabold text-4xl sm:text-6xl lg:text-[5.25rem] text-white leading-[0.98] tracking-tight">
+            PLACES MADE<br />
+            <span class="text-eclipse-mist">FOR COMFORT.</span>
+          </h1>
+        </div>
+
+        <!-- Bottom Row: Concise 1-Line Subheadline (Left) | Scroll Indicator (Center) | Featured Location 01/02 Card (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-6 pt-4">
+          
+          <!-- Bottom-Left Single Concise Subheadline (No Duplicate Addresses) -->
+          <div data-hero-stagger="3" class="hero-stagger lg:col-span-5">
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed max-w-sm">
+              Executive rooms and suites in Wuse Zone 5, Abuja—built for rest, 24/7 power, and effortless stays.
+            </p>
+          </div>
+
+          <!-- Bottom-Center Scroll Indicator -->
+          <div data-hero-stagger="4" class="hero-stagger hidden lg:flex lg:col-span-3 flex-col items-center justify-end pb-1">
+            <a href="#pillars" class="group flex flex-col items-center gap-2 text-white/75 hover:text-eclipse-mist transition-colors">
+              <span class="text-[10px] font-bold uppercase tracking-[0.28em]">SCROLL TO DISCOVER</span>
+              <span class="h-7 w-[1px] bg-eclipse-mist/60 group-hover:bg-white transition-colors"></span>
+            </a>
+          </div>
+
+          <!-- Bottom-Right Glassmorphic Featured Location Card (01 / 02 — Single Place for Street Address) -->
+          <div data-hero-stagger="5" class="hero-stagger lg:col-span-4 lg:justify-self-end w-full max-w-xs">
+            <div class="rounded-2xl border border-eclipse-mist/45 bg-eclipse-twilight/85 p-4 sm:p-5 backdrop-blur-xl shadow-2xl">
+              <div class="flex items-center justify-between text-[11px] text-eclipse-mist mb-1.5">
+                <span class="font-bold uppercase tracking-wider">Featured location</span>
+                <div class="flex items-center gap-2 font-bold">
+                  <button
+                    type="button"
+                    onclick="setActiveBranch(activeBranch === 'main' ? 'annex' : 'main')"
+                    class="hover:text-white transition-colors cursor-pointer"
+                    title="Switch between Main Hotel and Annex"
+                  >
+                    &larr;
+                  </button>
+                  <span id="heroCardCounter" class="text-white">01 / 02</span>
+                  <button
+                    type="button"
+                    onclick="setActiveBranch(activeBranch === 'main' ? 'annex' : 'main')"
+                    class="hover:text-white transition-colors cursor-pointer"
+                    title="Switch between Main Hotel and Annex"
+                  >
+                    &rarr;
+                  </button>
+                </div>
+              </div>
+
+              <div id="heroFeaturedCardBody" class="branch-fade">
+                <h2 id="heroCardTitle" class="font-display font-bold text-xl text-white leading-tight">
+                  Grand Ibro Main Hotel
+                </h2>
+                <p id="heroCardAddress" class="text-xs text-white/75 mt-1 truncate">
+                  1960/2121 Michael Okpara St, Wuse Zone 5
+                </p>
+              </div>
+
+              <div class="mt-3.5 pt-3 border-t border-eclipse-slate/60 flex items-center justify-between">
+                <button
+                  type="button"
+                  onclick="selectBranchAndScroll(activeBranch)"
+                  class="text-xs font-bold text-eclipse-mist hover:text-white transition-colors flex items-center justify-between w-full cursor-pointer"
+                >
+                  <span>Explore location</span>
+                  <span>&#8599;</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- =====================================================================
+       2. NUMBERED 01 / 02 / 03 CONTRAST PILLAR ROW (ZOOM HOVER) + EDITORIAL STATEMENT
+       ===================================================================== -->
+  <section id="pillars" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 01: Deep Void Eclipse Navy (#0F0E47) -->
+      <div class="reveal-up" style="transition-delay: 0ms;">
+        <div onclick="selectBranchAndScroll('main')" class="pillar-zoom-card h-full rounded-[24px] bg-eclipse-void text-white p-7 sm:p-8 flex flex-col justify-between cursor-pointer border border-eclipse-slate/60">
+          <div>
+            <span class="inline-block font-display font-bold text-lg text-eclipse-mist border-b border-eclipse-mist/40 pb-0.5">01</span>
+            <h3 class="mt-5 font-display font-bold text-2xl sm:text-3xl leading-tight text-white">
+              Main Hotel <span class="text-eclipse-mist block text-lg sm:text-xl font-semibold mt-1">Michael Okpara St</span>
+            </h3>
+            <p class="mt-3.5 text-sm text-white/80 leading-relaxed">
+              Our flagship Wuse Zone 5 address featuring executive suites, a 250-seat conference &amp; banquet hall, and immediate access to Abuja’s Central Business District.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-eclipse-slate/50 flex items-center justify-between text-xs font-bold text-eclipse-mist">
+            <span>View Main Hotel Rooms</span>
+            <span>&#8599;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 02: Crisp Daylight Surface (#FFFFFF) with Dusk Slate Indigo (#505081) Border -->
+      <div class="reveal-up" style="transition-delay: 90ms;">
+        <div onclick="selectBranchAndScroll('annex')" class="pillar-zoom-card h-full rounded-[24px] bg-white text-eclipse-void p-7 sm:p-8 flex flex-col justify-between cursor-pointer border-2 border-eclipse-slate/40 shadow-sm">
+          <div>
+            <span class="inline-block font-display font-bold text-lg text-eclipse-slate border-b border-eclipse-slate/35 pb-0.5">02</span>
+            <h3 class="mt-5 font-display font-bold text-2xl sm:text-3xl leading-tight text-eclipse-void">
+              Grand Ibro Annex <span class="text-eclipse-slate block text-lg sm:text-xl font-semibold mt-1">Sokode Crescent</span>
+            </h3>
+            <p class="mt-3.5 text-sm text-eclipse-twilight/85 leading-relaxed">
+              Tucked along tranquil Sokode Crescent in the Wuse Zone 5 / Jabi corridor—tailored for quieter executive retreats and swift access to Jabi Lake Mall &amp; Utako.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-eclipse-mist/35 flex items-center justify-between text-xs font-bold text-eclipse-slate">
+            <span>View Annex Rooms</span>
+            <span>&#8599;</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 03: Royal Indigo Twilight (#272757) with Soft Lavender Mist (#8686AC) Accents -->
+      <div class="reveal-up" style="transition-delay: 180ms;">
+        <div onclick="document.getElementById('amenities').scrollIntoView({behavior: 'smooth'})" class="pillar-zoom-card h-full rounded-[24px] bg-eclipse-twilight text-white p-7 sm:p-8 flex flex-col justify-between cursor-pointer border border-eclipse-mist/45">
+          <div>
+            <span class="inline-block font-display font-bold text-lg text-eclipse-mist border-b border-eclipse-mist/40 pb-0.5">03</span>
+            <h3 class="mt-5 font-display font-bold text-2xl sm:text-3xl leading-tight text-white">
+              24/7 Power &amp; <span class="text-eclipse-mist block text-lg sm:text-xl font-semibold mt-1">Executive Security</span>
+            </h3>
+            <p class="mt-3.5 text-sm text-white/85 leading-relaxed">
+              Dual soundproof backup generators, fiber Wi-Fi, gated armed security, and all-day Nigerian &amp; continental dining across both locations.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-eclipse-slate/50 flex items-center justify-between text-xs font-bold text-eclipse-mist">
+            <span>Explore Amenities</span>
+            <span>&#8599;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered Montserrat Editorial Statement with Inline Rounded Hotel Photo Pill -->
+    <div class="reveal-up mt-20 sm:mt-24 max-w-5xl mx-auto text-center">
+      <span class="inline-block rounded-full border border-eclipse-slate/35 bg-eclipse-mist/20 px-4 py-1 text-[11px] font-bold uppercase tracking-[0.22em] text-eclipse-twilight mb-5">
+        Where Luxury Meets Abuja Hospitality
+      </span>
+
+      <h2 id="editorialIlluminatedHeading" class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.5rem] text-eclipse-void leading-[1.14]">
+        <span class="illum-word transition-opacity duration-500">Creating</span>
+        <span class="illum-word transition-opacity duration-500">Memorable</span>
+        <span class="illum-word transition-opacity duration-500">Stays</span>
+        <span class="illum-word transition-opacity duration-500">With</span>
+        <span class="inline-block align-middle mx-1.5 my-1 h-10 w-24 sm:h-12 sm:w-28 overflow-hidden rounded-full border-2 border-eclipse-slate shadow-md img-zoom-frame">
+          <img
+            src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=400&q=80"
+            onerror="this.src='https://placehold.co/240x110/0F0E47/FFFFFF?text=Suite'"
+            alt="Grand Ibro Suite Interior"
+            class="h-full w-full object-cover"
+          />
+        </span>
+        <span class="illum-word text-eclipse-slate transition-opacity duration-500">Sophisticated</span>
+        <span class="illum-word text-eclipse-slate transition-opacity duration-500">Design</span>
+        <span class="illum-word transition-opacity duration-500">&amp;</span>
+        <span class="illum-word transition-opacity duration-500">Genuine</span>
+        <span class="illum-word transition-opacity duration-500">Abuja</span>
+        <span class="illum-word transition-opacity duration-500">Hospitality.</span>
+      </h2>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. 3D ROTATING ROOM GALLERY (CLEAN HEADER, DESKTOP HOVER & MOBILE TOUCH FULL-SCREEN)
+       ===================================================================== -->
+  <section id="rooms" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
+    <!-- Section Header & Branch Filter Tabs (No Long Instructional Caption) -->
+    <div class="reveal-up flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="inline-block rounded-full border border-eclipse-slate/35 bg-eclipse-mist/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-eclipse-twilight mb-2.5">
+          Rooms &amp; Suites
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-eclipse-void leading-tight">
+          Explore Beautiful <span class="text-eclipse-slate">Interiors.</span>
+        </h2>
+      </div>
+
+      <!-- Filter Tabs: All Rooms | Main Hotel | Annex -->
+      <div class="inline-flex rounded-full bg-eclipse-mist/25 p-1.5 border border-eclipse-slate/35 self-start lg:self-end shrink-0">
+        <button
+          type="button"
+          id="filterTabAll"
+          onclick="filterRooms('all')"
+          class="rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer bg-eclipse-void text-white shadow-sm"
+        >
+          All Rooms (6)
+        </button>
+        <button
+          type="button"
+          id="filterTabMain"
+          onclick="filterRooms('main')"
+          class="rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer text-eclipse-twilight hover:text-eclipse-void"
+        >
+          Main Hotel (3)
+        </button>
+        <button
+          type="button"
+          id="filterTabAnnex"
+          onclick="filterRooms('annex')"
+          class="rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer text-eclipse-twilight hover:text-eclipse-void"
+        >
+          Annex (3)
+        </button>
+      </div>
+    </div>
+
+    <!-- 3D Cylinder Stage -->
+    <div class="relative rounded-[32px] bg-eclipse-void py-10 sm:py-12 px-4 shadow-2xl border border-eclipse-slate/50 overflow-hidden">
+      <!-- Ambient Blue Eclipse Radial Glow -->
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(134,134,172,0.22),transparent_65%)]"></div>
+
+      <div id="carousel3dStage" class="carousel-3d-stage">
+        <div id="carousel3dRing" class="carousel-3d-ring">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Minimal Carousel Step Controls -->
+      <div class="relative z-20 mt-3 flex items-center justify-end gap-2.5 px-4 sm:px-8">
+        <button
+          type="button"
+          onclick="stepCarousel(-60)"
+          aria-label="Rotate Left"
+          class="h-10 w-10 rounded-full border border-eclipse-mist/45 bg-eclipse-twilight/90 hover:bg-eclipse-mist hover:text-eclipse-void text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          &larr;
+        </button>
+        <button
+          type="button"
+          onclick="stepCarousel(60)"
+          aria-label="Rotate Right"
+          class="h-10 w-10 rounded-full border border-eclipse-mist/45 bg-eclipse-twilight/90 hover:bg-eclipse-mist hover:text-eclipse-void text-white flex items-center justify-center transition-colors cursor-pointer"
+        >
+          &rarr;
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Hover / Touch Expand Overlay (Closes when cursor leaves card or backdrop tapped on mobile) -->
+  <div
+    id="roomFullscreenOverlay"
+    onclick="if (event.target === this) closeFullscreenRoom();"
+    class="fixed inset-0 z-50 bg-eclipse-void/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-8"
+  >
+    <div
+      id="roomFullscreenCard"
+      onpointerleave="if (event.pointerType === 'mouse') closeFullscreenRoom();"
+      class="relative w-full max-w-5xl h-[82vh] max-h-[720px] rounded-[32px] overflow-hidden bg-eclipse-twilight border-2 border-eclipse-mist/65 shadow-[0_0_50px_rgba(134,134,172,0.35)] flex flex-col justify-between p-6 sm:p-10 text-white"
+    >
+      <!-- Full-Screen Room Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          id="fsRoomImage"
+          src=""
+          onerror="this.src='https://placehold.co/1400x900/0F0E47/FFFFFF?text=Grand+Ibro+Room'"
+          alt="Expanded Room Preview"
+          class="h-full w-full object-cover scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-eclipse-void via-eclipse-twilight/55 to-eclipse-void/45"></div>
+      </div>
+
+      <!-- Top Bar: Branch Pill & Close Trigger -->
+      <div class="relative z-10 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span id="fsRoomBranchBadge" class="rounded-full bg-eclipse-mist px-4 py-1.5 text-xs font-bold text-eclipse-void shadow-md">
+            Main Hotel
+          </span>
+          <span id="fsRoomAddress" class="hidden sm:inline-block rounded-full bg-eclipse-void/85 border border-eclipse-mist/35 px-4 py-1.5 text-xs text-white/90 backdrop-blur-md">
+            1960/2121 Michael Okpara St, Wuse Zone 5
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeFullscreenRoom()"
+          class="rounded-full bg-eclipse-void/80 hover:bg-eclipse-mist hover:text-eclipse-void border border-eclipse-mist/40 px-4 py-2 text-xs font-bold text-white backdrop-blur-md transition-colors cursor-pointer"
+        >
+          Close &times;
+        </button>
+      </div>
+
+      <!-- Bottom Details & Direct Reserve CTA -->
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <span id="fsRoomSpecs" class="text-xs font-bold uppercase tracking-[0.22em] text-eclipse-mist">
+            36 sqm &bull; King Bed &bull; Wuse Zone 5
+          </span>
+          <h3 id="fsRoomTitle" class="mt-1 font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight">
+            Executive Business Room
+          </h3>
+          <p id="fsRoomDesc" class="mt-3 text-sm sm:text-base text-white/85 leading-relaxed">
+            Spacious executive accommodation with ergonomic workstation, high-speed fiber Wi-Fi, silent split AC, and 24/7 uninterrupted power.
+          </p>
+          <div id="fsRoomAmenities" class="mt-4 flex flex-wrap gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-4 shrink-0">
+          <div class="lg:text-right">
+            <span class="block text-[11px] font-bold uppercase tracking-widest text-eclipse-mist">Direct Naira Rate</span>
+            <span id="fsRoomPrice" class="font-display font-extrabold text-3xl sm:text-4xl text-white">&#8358;55,000</span>
+            <span class="text-xs text-white/75"> / night</span>
+          </div>
+          <button
+            type="button"
+            id="fsReserveBtn"
+            class="rounded-full bg-eclipse-mist hover:bg-white text-eclipse-void font-bold text-xs sm:text-sm px-7 py-3.5 shadow-xl transition-all cursor-pointer"
+          >
+            Reserve This Room &#8599;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       4. FULL-BLEED HOSPITALITY BANNER + GRAND IBRO LOCATIONS & GLOWING DISTANCE CARDS
+       ===================================================================== -->
+  <section id="amenities" class="py-8 sm:py-12 px-3 sm:px-5">
+    <div class="reveal-up relative mx-auto max-w-7xl overflow-hidden rounded-[28px] sm:rounded-[36px] bg-eclipse-void min-h-[360px] sm:min-h-[420px] flex items-center p-7 sm:p-14 shadow-xl border border-eclipse-slate/50 group">
+      <div class="img-zoom-frame absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1800&q=85"
+          onerror="this.src='https://placehold.co/1600x700/0F0E47/FFFFFF?text=Grand+Ibro+Banquet+%26+Dining'"
+          alt="Grand Ibro Executive Dining and Banquet Hall"
+          class="h-full w-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-eclipse-void/95 via-eclipse-twilight/70 to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 max-w-xl text-white">
+        <span class="text-xs font-bold uppercase tracking-[0.22em] text-eclipse-mist">Events, Dining &amp; Comfort</span>
+        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+          Enjoy Refined Comfort In <span class="text-eclipse-mist">Every Abuja Stay.</span>
+        </h2>
+        <p class="mt-4 text-sm sm:text-base text-white/85 leading-relaxed">
+          From 250-capacity conference and banquet halls on Michael Okpara Street to all-day signature dining and 24/7 room service.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button
+            type="button"
+            onclick="openBookingModal()"
+            class="rounded-full bg-eclipse-mist hover:bg-white text-eclipse-void font-bold text-xs sm:text-sm px-6 py-3.5 transition-all cursor-pointer"
+          >
+            Book Your Stay
+          </button>
+          <button
+            type="button"
+            onclick="openWhatsAppConcierge()"
+            class="rounded-full border border-eclipse-mist/50 bg-eclipse-twilight/80 hover:bg-eclipse-slate text-white font-bold text-xs sm:text-sm px-6 py-3.5 backdrop-blur-md transition-all cursor-pointer"
+          >
+            Conference Inquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grand Ibro Locations, Glowing 7/10/30 Minutes Cards & 3-Card Feature Row -->
+  <section id="locations" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <!-- Asymmetric Split: Tall Rounded Dining Photo + Glowing 7 Minutes / Reserve This Location -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Tall Static Image with Hover Zoom -->
+      <div class="reveal-up lg:col-span-5">
+        <div class="img-zoom-frame relative h-[430px] sm:h-[500px] w-full rounded-[28px] bg-eclipse-void shadow-lg border border-eclipse-slate/45">
+          <img
+            src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=85"
+            onerror="this.src='https://placehold.co/700x900/0F0E47/FFFFFF?text=Grand+Ibro+Signature+Lounge'"
+            alt="Grand Ibro Signature Restaurant & Lounge"
+            class="h-full w-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-eclipse-void/90 via-transparent to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-6 left-6 right-6 text-white">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-eclipse-mist">Central Wuse Zone 5 Axis</span>
+            <p class="mt-1 font-display font-bold text-xl leading-snug">The Ibro Signature Lounge &amp; Dining</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Dynamic Branch Directions, Glowing 7/10/30 Minutes Drive Times & Reserve This Location -->
+      <div class="reveal-up lg:col-span-7 branch-fade" id="locationDetailsPanel">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-block rounded-full border border-eclipse-slate/35 bg-eclipse-mist/20 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-eclipse-twilight">
+            Strategic Abuja Access
+          </span>
+
+          <div class="inline-flex rounded-full bg-eclipse-mist/25 p-1 border border-eclipse-slate/35">
+            <button
+              type="button"
+              id="locSwitchMain"
+              onclick="setActiveBranch('main')"
+              class="rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer bg-eclipse-void text-white"
+            >
+              Main Hotel
+            </button>
+            <button
+              type="button"
+              id="locSwitchAnnex"
+              onclick="setActiveBranch('annex')"
+              class="rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer text-eclipse-twilight hover:text-eclipse-void"
+            >
+              Annex
+            </button>
+          </div>
+        </div>
+
+        <h2 id="locTitle" class="mt-4 font-display font-extrabold text-3xl sm:text-5xl text-eclipse-void leading-tight">
+          Grand Ibro Main Hotel — <span class="text-eclipse-slate">Michael Okpara St.</span>
+        </h2>
+
+        <p id="locStreetAddress" class="mt-2.5 text-sm sm:text-base font-bold text-eclipse-void">
+          1960/2121 Michael Okpara Street, Wuse Zone 5, Abuja
+        </p>
+
+        <p id="locDirectionsCopy" class="mt-3.5 text-sm sm:text-base text-eclipse-twilight/85 leading-relaxed">
+          Located directly along Michael Okpara Street in Wuse Zone 5, minutes from Sky Memorial Complex and the Zone 5 intersection, with gated valet parking and rapid expressway connections.
+        </p>
+
+        <!-- Abuja Drive-Time Cards (7 Minutes / 10 Minutes / 30 Minutes) with Scale-Up + Glowing Blue Eclipse Edges on Hover -->
+        <div class="mt-7 grid grid-cols-3 gap-3 sm:gap-4">
+          <div tabindex="0" class="distance-glow-card rounded-2xl p-4 sm:p-5 text-center cursor-default">
+            <p id="locTimeCbd" class="font-display font-extrabold text-xl sm:text-2xl text-eclipse-void leading-tight">7 Minutes</p>
+            <p class="mt-1.5 text-[11px] font-bold uppercase tracking-wider text-eclipse-slate">Abuja CBD</p>
+          </div>
+          <div tabindex="0" class="distance-glow-card rounded-2xl p-4 sm:p-5 text-center cursor-default">
+            <p id="locTimeJabi" class="font-display font-extrabold text-xl sm:text-2xl text-eclipse-void leading-tight">10 Minutes</p>
+            <p class="mt-1.5 text-[11px] font-bold uppercase tracking-wider text-eclipse-slate">Jabi Lake Mall</p>
+          </div>
+          <div tabindex="0" class="distance-glow-card rounded-2xl p-4 sm:p-5 text-center cursor-default">
+            <p id="locTimeAirport" class="font-display font-extrabold text-xl sm:text-2xl text-eclipse-void leading-tight">30 Minutes</p>
+            <p class="mt-1.5 text-[11px] font-bold uppercase tracking-wider text-eclipse-slate">ABV Airport</p>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openBookingModal()"
+            class="rounded-full bg-eclipse-void hover:bg-eclipse-twilight text-white font-bold text-xs sm:text-sm px-6 py-3 shadow-md transition-colors cursor-pointer"
+          >
+            Reserve This Location
+          </button>
+          <button
+            type="button"
+            onclick="copyBranchAddress()"
+            class="rounded-full border border-eclipse-slate/45 bg-white hover:bg-eclipse-mist/25 text-eclipse-void font-bold text-xs sm:text-sm px-5 py-3 transition-colors cursor-pointer"
+          >
+            <span id="copyAddrBtnText">Copy Street Address</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Paired Left/Right Directional Reveal Property Cards -->
+    <div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- LEFT CARD: MAIN HOTEL -->
+      <div class="reveal-left">
+        <article
+          id="propCardMain"
+          onclick="setActiveBranch('main')"
+          class="group rounded-[26px] bg-white p-5 sm:p-7 border-2 border-eclipse-slate ring-4 ring-eclipse-mist/25 shadow-md transition-all duration-300 cursor-pointer h-full flex flex-col justify-between"
+        >
+          <div>
+            <div class="img-zoom-frame relative h-60 w-full rounded-[20px] bg-eclipse-void">
+              <img
+                src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.src='https://placehold.co/800x520/0F0E47/FFFFFF?text=Grand+Ibro+Main+Hotel'"
+                alt="Grand Ibro Main Hotel - 1960/2121 Michael Okpara St"
+                class="h-full w-full object-cover"
+              />
+              <span id="propBadgeMain" class="absolute top-4 right-4 rounded-full bg-eclipse-void border border-eclipse-mist/50 px-3.5 py-1 text-xs font-bold text-white shadow-md">
+                &#10003; Active Location
+              </span>
+            </div>
+
+            <div class="mt-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-display font-bold text-2xl text-eclipse-void leading-tight">Grand Ibro Main Hotel</h3>
+                <span class="text-sm font-bold text-eclipse-slate">From &#8358;38,000 / night</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm font-semibold text-eclipse-twilight/80">
+                1960/2121 Michael Okpara Street, Wuse Zone 5, Abuja
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-eclipse-mist/35 flex items-center justify-between gap-3">
+            <span class="text-xs font-bold text-eclipse-slate">Flagship &bull; 250-Seat Banquet</span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openBookingModal('main')"
+              class="rounded-full bg-eclipse-void hover:bg-eclipse-slate text-white px-5 py-2 text-xs font-bold transition-colors cursor-pointer"
+            >
+              Reserve This Location
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT CARD: ANNEX -->
+      <div class="reveal-right">
+        <article
+          id="propCardAnnex"
+          onclick="setActiveBranch('annex')"
+          class="group rounded-[26px] bg-white p-5 sm:p-7 border-2 border-eclipse-mist/45 hover:border-eclipse-slate shadow-md transition-all duration-300 cursor-pointer h-full flex flex-col justify-between"
+        >
+          <div>
+            <div class="img-zoom-frame relative h-60 w-full rounded-[20px] bg-eclipse-void">
+              <img
+                src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80"
+                onerror="this.src='https://placehold.co/800x520/0F0E47/FFFFFF?text=Grand+Ibro+Annex+Sokode+Cres'"
+                alt="Grand Ibro Annex - Plot 36 Sokode Crescent"
+                class="h-full w-full object-cover"
+              />
+              <span id="propBadgeAnnex" class="hidden absolute top-4 right-4 rounded-full bg-eclipse-void border border-eclipse-mist/50 px-3.5 py-1 text-xs font-bold text-white shadow-md">
+                &#10003; Active Location
+              </span>
+            </div>
+
+            <div class="mt-5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-display font-bold text-2xl text-eclipse-void leading-tight">Grand Ibro Annex</h3>
+                <span class="text-sm font-bold text-eclipse-slate">From &#8358;35,000 / night</span>
+              </div>
+              <p class="mt-1.5 text-xs sm:text-sm font-semibold text-eclipse-twilight/80">
+                Plot 36 Sokode Crescent, Wuse Zone 5 / Jabi Corridor, Abuja
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-eclipse-mist/35 flex items-center justify-between gap-3">
+            <span class="text-xs font-bold text-eclipse-slate">Quiet Crescent &bull; Near Jabi Mall</span>
+            <button
+              type="button"
+              onclick="event.stopPropagation(); openBookingModal('annex')"
+              class="rounded-full bg-eclipse-twilight hover:bg-eclipse-slate text-white px-5 py-2 text-xs font-bold transition-colors cursor-pointer"
+            >
+              Reserve This Location
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- 3-Card Feature Grid: Elegant Rooms | Premium Suites (Dark Eclipse Center) | Exclusive Services -->
+    <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+      <!-- Left Card: Elegant Rooms -->
+      <div class="reveal-up" style="transition-delay: 0ms;">
+        <div class="pillar-zoom-card h-full rounded-[24px] bg-white border border-eclipse-slate/35 p-6 flex flex-col justify-between shadow-sm">
+          <div class="img-zoom-frame h-44 w-full rounded-2xl bg-eclipse-void">
+            <img
+              src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x400/272757/FFFFFF?text=Elegant+Rooms'"
+              alt="Elegant Guest Rooms"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="mt-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-eclipse-slate">01 &bull; Comfort</span>
+            <h3 class="mt-1 font-display font-bold text-2xl text-eclipse-void leading-tight">Elegant Rooms</h3>
+            <p class="mt-2 text-xs sm:text-sm text-eclipse-twilight/80 leading-relaxed">
+              Thoughtfully appointed rooms with ergonomic workspaces, silent split AC, and crisp hotel-grade linens.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Dark Eclipse Highlight Card: Premium Suites -->
+      <div class="reveal-up" style="transition-delay: 100ms;">
+        <div class="pillar-zoom-card h-full rounded-[24px] bg-eclipse-void text-white border-2 border-eclipse-mist/65 p-6 flex flex-col justify-between shadow-xl">
+          <div class="img-zoom-frame h-44 w-full rounded-2xl bg-eclipse-twilight">
+            <img
+              src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x400/0F0E47/FFFFFF?text=Premium+Suites'"
+              alt="Premium Diplomatic & Royal Suites"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="mt-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-eclipse-mist">02 &bull; Flagship</span>
+            <h3 class="mt-1 font-display font-bold text-2xl text-white leading-tight">Premium Suites</h3>
+            <p class="mt-2 text-xs sm:text-sm text-white/80 leading-relaxed">
+              Expansive Diplomatic and Royal Suites featuring private living lounges, VIP airport protocol options, and complimentary breakfast.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Card: Exclusive Services -->
+      <div class="reveal-up" style="transition-delay: 200ms;">
+        <div class="pillar-zoom-card h-full rounded-[24px] bg-eclipse-twilight text-white border border-eclipse-mist/40 p-6 flex flex-col justify-between shadow-md">
+          <div class="img-zoom-frame h-44 w-full rounded-2xl bg-eclipse-void">
+            <img
+              src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80"
+              onerror="this.src='https://placehold.co/600x400/272757/FFFFFF?text=Exclusive+Services'"
+              alt="Exclusive Corporate & Concierge Services"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="mt-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-eclipse-mist">03 &bull; Concierge</span>
+            <h3 class="mt-1 font-display font-bold text-2xl text-white leading-tight">Exclusive Services</h3>
+            <p class="mt-2 text-xs sm:text-sm text-white/80 leading-relaxed">
+              24/7 front-desk concierge, corporate group invoicing, laundry express, and secure gated parking at both branches.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. FULL-BLEED CHANDELIER FOOTER WITH OVERSIZED GRAND IBRO HOTELS WORDMARK
+       ===================================================================== -->
+  <footer id="contact" class="px-3 pb-3 sm:px-5 sm:pb-5">
+    <div class="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-eclipse-void text-white pt-14 sm:pt-20 pb-6 px-6 sm:px-12 shadow-2xl border border-eclipse-slate/50">
+      <div class="absolute inset-0 z-0 pointer-events-none">
+        <img
+          src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?auto=format&fit=crop&w=1800&q=80"
+          onerror="this.src='https://placehold.co/1600x800/0F0E47/FFFFFF?text=Grand+Ibro+Hotels+Abuja'"
+          alt="Grand Ibro Hotel Chandelier Lobby"
+          class="h-full w-full object-cover opacity-20"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-eclipse-void/92 via-eclipse-twilight/90 to-eclipse-void"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-eclipse-slate/45">
+          <div class="md:col-span-3 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-eclipse-mist">Navigation</p>
+            <ul class="space-y-2 text-sm text-white/80">
+              <li><a href="#top" class="hover:text-eclipse-mist transition-colors">Home</a></li>
+              <li><a href="#rooms" class="hover:text-eclipse-mist transition-colors">Rooms &amp; Suites</a></li>
+              <li><a href="#locations" class="hover:text-eclipse-mist transition-colors">Main Hotel &amp; Annex</a></li>
+              <li><a href="#amenities" class="hover:text-eclipse-mist transition-colors">Banquet &amp; Dining</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-5 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-eclipse-mist">Our Abuja Locations</p>
+            <div class="space-y-3 text-sm">
+              <div>
+                <p class="font-bold text-white">Grand Ibro Main Hotel</p>
+                <p class="text-white/75">1960/2121 Michael Okpara Street, Wuse Zone 5, Abuja</p>
+              </div>
+              <div>
+                <p class="font-bold text-white">Grand Ibro Annex</p>
+                <p class="text-white/75">Plot 36 Sokode Crescent, Wuse Zone 5 / Jabi Corridor, Abuja</p>
+              </div>
+              <p class="text-xs font-bold text-eclipse-mist pt-1">
+                24/7 Front Desk: +234 (0) 800 GRAND IBRO &bull; reservations@grandibrohotels.com
+              </p>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-eclipse-mist">Direct Concierge &amp; Rates</p>
+            <p class="text-sm text-white/75 leading-relaxed">
+              Request corporate group tariffs or send your email for seasonal executive offers.
+            </p>
+            <form onsubmit="handleFooterInquiry(event)" class="flex items-center rounded-full bg-eclipse-twilight/90 border border-eclipse-mist/40 p-1.5 backdrop-blur-md">
+              <input
+                type="email"
+                id="footerEmailInput"
+                placeholder="Enter your email..."
+                required
+                class="w-full bg-transparent px-3.5 py-2 text-xs sm:text-sm text-white placeholder-white/45 focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="rounded-full bg-eclipse-mist hover:bg-white text-eclipse-void font-bold text-xs px-4 py-2.5 transition-colors shrink-0 cursor-pointer"
+              >
+                Send
+              </button>
+            </form>
+            <button
+              type="button"
+              onclick="openWhatsAppConcierge()"
+              class="inline-flex items-center gap-2 text-xs font-bold text-eclipse-mist hover:text-white transition-colors cursor-pointer pt-1"
+            >
+              <span>Message 24/7 WhatsApp Desk &#8599;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-eclipse-mist/85">
+          <span>&copy; 2026 Grand Ibro Hotel &amp; Annex Abuja. All rights reserved.</span>
+          <span>Wuse Zone 5 &bull; Michael Okpara St &amp; Sokode Crescent</span>
+        </div>
+
+        <!-- Oversized Edge-to-Edge Montserrat Wordmark -->
+        <div class="mt-4 select-none overflow-hidden text-center">
+          <p class="font-display font-extrabold text-[8.5vw] text-white/[0.12] leading-[0.92] tracking-tight whitespace-nowrap">
+            GRAND IBRO HOTELS
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       6. FLOATING WHATSAPP CONCIERGE BUTTON
+       ===================================================================== -->
+  <button
+    type="button"
+    onclick="openWhatsAppConcierge()"
+    aria-label="Chat with Grand Ibro WhatsApp Concierge"
+    class="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-eclipse-void hover:bg-eclipse-mist hover:text-eclipse-void text-white px-4 py-3.5 shadow-2xl border border-eclipse-mist/60 transition-all hover:scale-105 cursor-pointer"
+  >
+    <span class="h-2.5 w-2.5 rounded-full bg-eclipse-mist animate-pulse"></span>
+    <span class="text-xs sm:text-sm font-bold">WhatsApp Concierge</span>
+  </button>
+
+  <!-- =====================================================================
+       7. INTERACTIVE NAIRA DIRECT RESERVATION MODAL
+       ===================================================================== -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-eclipse-void/85 p-4 backdrop-blur-md">
+    <div class="relative w-full max-w-xl rounded-[28px] bg-eclipse-daylight border-2 border-eclipse-slate/45 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="bg-eclipse-void px-6 py-5 text-white flex items-center justify-between border-b border-eclipse-slate/45">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-eclipse-mist">Direct Reservation Desk</span>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl leading-tight mt-0.5">Grand Ibro Hotel &amp; Annex</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeBookingModal()"
+          aria-label="Close modal"
+          class="rounded-full bg-eclipse-twilight hover:bg-eclipse-mist hover:text-eclipse-void p-2 text-white transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 overflow-y-auto space-y-5">
+        <form id="modalReservationForm" onsubmit="confirmModalReservation(event)" class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-eclipse-twilight mb-1.5">Property Branch</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                id="modalSelectMain"
+                onclick="setModalBranch('main')"
+                class="rounded-2xl border-2 border-eclipse-slate bg-white p-3 text-left transition-all cursor-pointer shadow-sm"
+              >
+                <span class="block text-xs font-bold text-eclipse-void">Main Hotel</span>
+                <span class="block text-[11px] text-eclipse-twilight/75 truncate">1960/2121 Michael Okpara St</span>
+              </button>
+              <button
+                type="button"
+                id="modalSelectAnnex"
+                onclick="setModalBranch('annex')"
+                class="rounded-2xl border-2 border-eclipse-mist/40 bg-white/60 p-3 text-left transition-all cursor-pointer"
+              >
+                <span class="block text-xs font-bold text-eclipse-void">Grand Ibro Annex</span>
+                <span class="block text-[11px] text-eclipse-twilight/75 truncate">Plot 36 Sokode Crescent</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="modalRoomDropdown" class="block text-[11px] font-bold uppercase tracking-wider text-eclipse-twilight mb-1">Room / Suite Category</label>
+            <select
+              id="modalRoomDropdown"
+              onchange="updateModalPricing()"
+              class="w-full rounded-xl border border-eclipse-slate/40 bg-white px-3.5 py-2.5 text-sm font-bold text-eclipse-void focus:border-eclipse-slate focus:outline-none"
+            >
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="modalCheckIn" class="block text-[11px] font-bold uppercase tracking-wider text-eclipse-twilight mb-1">Check-In</label>
+              <input
+                type="date"
+                id="modalCheckIn"
+                onchange="updateModalPricing()"
+                required
+                class="w-full rounded-xl border border-eclipse-slate/40 bg-white px-3.5 py-2.5 text-sm font-bold text-eclipse-void focus:border-eclipse-slate focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="modalCheckOut" class="block text-[11px] font-bold uppercase tracking-wider text-eclipse-twilight mb-1">Check-Out</label>
+              <input
+                type="date"
+                id="modalCheckOut"
+                onchange="updateModalPricing()"
+                required
+                class="w-full rounded-xl border border-eclipse-slate/40 bg-white px-3.5 py-2.5 text-sm font-bold text-eclipse-void focus:border-eclipse-slate focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="modalGuestName" class="block text-[11px] font-bold uppercase tracking-wider text-eclipse-twilight mb-1">Guest Full Name</label>
+              <input
+                type="text"
+                id="modalGuestName"
+                placeholder="e.g. Alhaji Yusuf Bello"
+                required
+                class="w-full rounded-xl border border-eclipse-slate/40 bg-white px-3.5 py-2.5 text-sm text-eclipse-void focus:border-eclipse-slate focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="modalGuestPhone" class="block text-[11px] font-bold uppercase tracking-wider text-eclipse-twilight mb-1">Phone / WhatsApp</label>
+              <input
+                type="tel"
+                id="modalGuestPhone"
+                placeholder="+234 803 000 0000"
+                required
+                class="w-full rounded-xl border border-eclipse-slate/40 bg-white px-3.5 py-2.5 text-sm text-eclipse-void focus:border-eclipse-slate focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-eclipse-void p-4 text-white flex items-center justify-between border border-eclipse-slate/50">
+            <div>
+              <p id="modalNightSummary" class="text-xs font-bold text-white/85">2 Nights &bull; Main Hotel</p>
+              <p class="text-[11px] text-eclipse-mist mt-0.5">Complimentary breakfast &amp; 24/7 power included</p>
+            </div>
+            <div class="text-right">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-eclipse-mist">Naira Subtotal</span>
+              <span id="modalTotalNaira" class="font-display font-extrabold text-2xl sm:text-3xl text-white">&#8358;110,000</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button
+              type="submit"
+              class="w-full rounded-full bg-eclipse-void hover:bg-eclipse-twilight text-white font-bold text-xs sm:text-sm py-3.5 px-5 transition-all shadow-md cursor-pointer"
+            >
+              Generate Reservation Hold
+            </button>
+            <button
+              type="button"
+              onclick="sendReservationToWhatsApp()"
+              class="w-full rounded-full border border-eclipse-slate/45 bg-white hover:bg-eclipse-mist/25 text-eclipse-void font-bold text-xs sm:text-sm py-3.5 px-5 transition-all cursor-pointer"
+            >
+              Send via WhatsApp
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Reference View -->
+        <div id="modalConfirmationView" class="hidden space-y-4">
+          <div class="rounded-2xl bg-eclipse-mist/20 border border-eclipse-slate p-4 flex items-start gap-3">
+            <span class="h-7 w-7 rounded-full bg-eclipse-void text-white flex items-center justify-center text-xs font-bold shrink-0">&#10003;</span>
+            <div>
+              <h4 class="font-display font-bold text-xl text-eclipse-void leading-tight">Direct Reservation Hold Created</h4>
+              <p class="text-xs text-eclipse-twilight/80 mt-1">
+                Ready for backend Paystack &amp; database confirmation upon management sign-off.
+              </p>
+            </div>
+          </div>
+
+          <div id="confirmationReceiptBody" class="rounded-2xl bg-white border border-eclipse-slate/35 p-4 space-y-2 text-xs sm:text-sm">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="flex gap-3">
+            <button
+              type="button"
+              onclick="resetModalForm()"
+              class="flex-1 rounded-full border border-eclipse-slate/40 bg-white py-3 text-xs font-bold text-eclipse-void hover:bg-eclipse-mist/20 cursor-pointer"
+            >
+              Edit Details
+            </button>
+            <button
+              type="button"
+              onclick="closeBookingModal()"
+              class="flex-1 rounded-full bg-eclipse-void py-3 text-xs font-bold text-white hover:bg-eclipse-twilight cursor-pointer"
+            >
+              Done
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastNotification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+    <div class="rounded-full bg-eclipse-void text-white border border-eclipse-mist/60 px-5 py-2.5 text-xs font-bold shadow-2xl flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-eclipse-mist"></span>
+      <span id="toastText">Branch updated</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: BACKEND-READY DATA, 3D CYLINDER CAROUSEL & BRANCH SWITCHING
+       ===================================================================== -->
+  <script>
+    const HOTEL_DATA = {
+      branches: {
+        main: {
+          id: 'main',
+          counter: '01 / 02',
+          shortName: 'Main Hotel',
+          fullName: 'Grand Ibro Main Hotel',
+          address: '1960/2121 Michael Okpara Street, Wuse Zone 5, Abuja',
+          headlineAccent: 'Michael Okpara St.',
+          directions:
+            'Located directly along Michael Okpara Street in Wuse Zone 5, minutes from Sky Memorial Complex and the Zone 5 intersection, with gated valet parking and rapid expressway connections.',
+          driveTimes: { cbd: '7 Minutes', jabi: '10 Minutes', airport: '30 Minutes' },
+        },
+        annex: {
+          id: 'annex',
+          counter: '02 / 02',
+          shortName: 'Annex',
+          fullName: 'Grand Ibro Annex',
+          address: 'Plot 36 Sokode Crescent, Wuse Zone 5 / Jabi Corridor, Abuja',
+          headlineAccent: 'Sokode Crescent.',
+          directions:
+            'Positioned along tranquil Sokode Crescent just off the Wuse Zone 5 – Jabi link road. Ideal for guests arriving from Jabi Lake Mall, Utako, or Berger who want quick expressway access and a serene executive atmosphere.',
+          driveTimes: { cbd: '9 Minutes', jabi: '6 Minutes', airport: '28 Minutes' },
+        },
+      },
+      rooms: [
+        {
+          id: 'main-standard',
+          branch: 'main',
+          name: 'Standard Classic Room',
+          tier: 'Essential Comfort',
+          priceNaira: 38000,
+          specs: '28 sqm • Queen Bed • Wuse Zone 5',
+          description: 'Crisp, restful accommodation along Michael Okpara Street featuring silent split AC, high-speed fiber Wi-Fi, smart TV, and 24/7 uninterrupted power.',
+          amenities: ['24/7 Power', 'Fiber Wi-Fi', 'Work Desk', 'Complimentary Breakfast'],
+          image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1200&q=85',
+        },
+        {
+          id: 'main-executive',
+          branch: 'main',
+          name: 'Executive Business Room',
+          tier: 'Corporate Choice',
+          priceNaira: 55000,
+          specs: '36 sqm • King Bed • Wuse Zone 5',
+          description: 'Designed for corporate travelers and diplomats needing generous workspace, plush king bedding, and rapid access to Abuja’s Central Business District.',
+          amenities: ['King Bed', 'Executive Desk', '24/7 Room Service', 'Gated Valet Parking'],
+          image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=85',
+        },
+        {
+          id: 'main-royal',
+          branch: 'main',
+          name: 'Royal Diplomatic Suite',
+          tier: 'Flagship Suite',
+          priceNaira: 95000,
+          specs: '68 sqm • Separate Lounge • Wuse Zone 5',
+          description: 'Our premier Main Hotel residence featuring a private reception parlor, dining nook, luxury bath amenities, and VIP concierge check-in.',
+          amenities: ['Private Lounge', 'VIP Check-In', 'Complimentary Breakfast', 'Airport Protocol Option'],
+          image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=85',
+        },
+        {
+          id: 'annex-deluxe',
+          branch: 'annex',
+          name: 'Annex Deluxe Room',
+          tier: 'Quiet Retreat',
+          priceNaira: 35000,
+          specs: '26 sqm • Queen Bed • Sokode Crescent',
+          description: 'Tucked along serene Plot 36 Sokode Crescent, offering peaceful rest minutes from Jabi Lake Mall and Utako with full 24/7 generator backup.',
+          amenities: ['Quiet Crescent', '24/7 Power', 'Fiber Wi-Fi', 'Breakfast Included'],
+          image: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=1200&q=85',
+        },
+        {
+          id: 'annex-executive',
+          branch: 'annex',
+          name: 'Annex Executive Suite',
+          tier: 'Business Plus',
+          priceNaira: 52000,
+          specs: '42 sqm • King Bed • Sokode Crescent',
+          description: 'Spacious executive suite in Grand Ibro Annex combining residential calm with an ergonomic business corner and curated dining service.',
+          amenities: ['King Bed', 'Seating Area', 'High-Speed Wi-Fi', 'Armed Security'],
+          image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=85',
+        },
+        {
+          id: 'annex-studio',
+          branch: 'annex',
+          name: 'Annex Extended Stay Studio',
+          tier: 'Long-Stay Residence',
+          priceNaira: 68000,
+          specs: '54 sqm • Lounge & Kitchenette • Sokode Crescent',
+          description: 'Tailored for multi-week Abuja assignments and consultants, complete with an extended lounge, kitchenette prep bar, and express laundry.',
+          amenities: ['Lounge & Prep Bar', 'Laundry Express', '24/7 Power', 'Dedicated Parking'],
+          image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=85',
+        },
+      ],
+    };
+
+    let activeBranch = 'main';
+    let modalBranch = 'main';
+
+    // 3D Carousel State
+    let carouselRooms = [...HOTEL_DATA.rooms];
+    let carouselAngle = 0;
+    let isCarouselPaused = false;
+    let carouselRafId = null;
+
+    function formatNaira(val) {
+      return '₦' + Number(val).toLocaleString('en-NG');
+    }
+
+    function initDates() {
+      const now = new Date();
+      const d1 = new Date(now);
+      d1.setDate(now.getDate() + 1);
+      const d2 = new Date(now);
+      d2.setDate(now.getDate() + 3);
+      const iso = (d) => d.toISOString().split('T')[0];
+
+      document.getElementById('modalCheckIn').value = iso(d1);
+      document.getElementById('modalCheckOut').value = iso(d2);
+    }
+
+    /**
+     * UNIFIED DUAL-BRANCH SWITCHER (`setActiveBranch`)
+     */
+    function setActiveBranch(branch, shouldFilterRooms = false) {
+      activeBranch = branch;
+      modalBranch = branch;
+      const info = HOTEL_DATA.branches[branch];
+
+      // 1. Navbar Pill Switcher
+      const navMain = document.getElementById('navLocMain');
+      const navAnnex = document.getElementById('navLocAnnex');
+      if (branch === 'main') {
+        navMain.className = 'rounded-full px-3.5 py-1 text-[11px] font-bold transition-all cursor-pointer bg-eclipse-mist text-eclipse-void';
+        navAnnex.className = 'rounded-full px-3.5 py-1 text-[11px] font-bold transition-all cursor-pointer text-white/80 hover:text-white';
+      } else {
+        navAnnex.className = 'rounded-full px-3.5 py-1 text-[11px] font-bold transition-all cursor-pointer bg-eclipse-mist text-eclipse-void';
+        navMain.className = 'rounded-full px-3.5 py-1 text-[11px] font-bold transition-all cursor-pointer text-white/80 hover:text-white';
+      }
+
+      // 2. Hero Bottom-Right Featured Location Card (01 / 02)
+      const heroCardBody = document.getElementById('heroFeaturedCardBody');
+      heroCardBody.classList.add('is-switching');
+      setTimeout(() => {
+        document.getElementById('heroCardCounter').textContent = info.counter;
+        document.getElementById('heroCardTitle').textContent = info.fullName;
+        document.getElementById('heroCardAddress').textContent = info.address;
+        heroCardBody.classList.remove('is-switching');
+      }, 140);
+
+      // 3. Side-by-Side Property Cards
+      const cardMain = document.getElementById('propCardMain');
+      const cardAnnex = document.getElementById('propCardAnnex');
+      const badgeMain = document.getElementById('propBadgeMain');
+      const badgeAnnex = document.getElementById('propBadgeAnnex');
+
+      if (branch === 'main') {
+        cardMain.classList.add('border-eclipse-slate', 'ring-4', 'ring-eclipse-mist/25');
+        cardMain.classList.remove('border-eclipse-mist/45');
+        cardAnnex.classList.remove('border-eclipse-slate', 'ring-4', 'ring-eclipse-mist/25');
+        cardAnnex.classList.add('border-eclipse-mist/45');
+        badgeMain.classList.remove('hidden');
+        badgeAnnex.classList.add('hidden');
+      } else {
+        cardAnnex.classList.add('border-eclipse-slate', 'ring-4', 'ring-eclipse-mist/25');
+        cardAnnex.classList.remove('border-eclipse-mist/45');
+        cardMain.classList.remove('border-eclipse-slate', 'ring-4', 'ring-eclipse-mist/25');
+        cardMain.classList.add('border-eclipse-mist/45');
+        badgeAnnex.classList.remove('hidden');
+        badgeMain.classList.add('hidden');
+      }
+
+      // 4. Location & Distance Cards Panel
+      const locPanel = document.getElementById('locationDetailsPanel');
+      locPanel.classList.add('is-switching');
+      setTimeout(() => {
+        document.getElementById('locTitle').innerHTML = `${info.fullName} — <span class="text-eclipse-slate">${info.headlineAccent}</span>`;
+        document.getElementById('locStreetAddress').textContent = info.address;
+        document.getElementById('locDirectionsCopy').textContent = info.directions;
+        document.getElementById('locTimeCbd').textContent = info.driveTimes.cbd;
+        document.getElementById('locTimeJabi').textContent = info.driveTimes.jabi;
+        document.getElementById('locTimeAirport').textContent = info.driveTimes.airport;
+
+        const locMainBtn = document.getElementById('locSwitchMain');
+        const locAnnexBtn = document.getElementById('locSwitchAnnex');
+        if (branch === 'main') {
+          locMainBtn.className = 'rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer bg-eclipse-void text-white';
+          locAnnexBtn.className = 'rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer text-eclipse-twilight hover:text-eclipse-void';
+        } else {
+          locAnnexBtn.className = 'rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer bg-eclipse-void text-white';
+          locMainBtn.className = 'rounded-full px-3.5 py-1 text-xs font-bold transition-all cursor-pointer text-eclipse-twilight hover:text-eclipse-void';
+        }
+        locPanel.classList.remove('is-switching');
+      }, 150);
+
+      if (shouldFilterRooms) {
+        filterRooms(branch);
+      }
+    }
+
+    function selectBranchAndScroll(branch) {
+      setActiveBranch(branch, true);
+      document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /**
+     * 3D ROTATING ROOM CYLINDER CAROUSEL (DESKTOP HOVER + MOBILE TOUCH/TAP FULL-SCREEN)
+     */
+    function filterRooms(filter) {
+      const tabs = {
+        all: document.getElementById('filterTabAll'),
+        main: document.getElementById('filterTabMain'),
+        annex: document.getElementById('filterTabAnnex'),
+      };
+
+      Object.keys(tabs).forEach((key) => {
+        tabs[key].className =
+          key === filter
+            ? 'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer bg-eclipse-void text-white shadow-sm'
+            : 'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer text-eclipse-twilight hover:text-eclipse-void';
+      });
+
+      carouselRooms = filter === 'all' ? [...HOTEL_DATA.rooms] : HOTEL_DATA.rooms.filter((r) => r.branch === filter);
+      render3DCarousel();
+    }
+
+    function render3DCarousel() {
+      const ring = document.getElementById('carousel3dRing');
+      const count = carouselRooms.length;
+      const stepDeg = 360 / count;
+      const isMobile = window.innerWidth < 640;
+      const radius = count === 6 ? (isMobile ? 265 : 380) : (isMobile ? 205 : 275);
+
+      ring.innerHTML = carouselRooms
+        .map((room, idx) => {
+          const isMain = room.branch === 'main';
+          const badgeText = isMain ? 'Main Hotel' : 'Annex';
+          const badgeStyle = isMain
+            ? 'bg-eclipse-mist text-eclipse-void border-eclipse-mist'
+            : 'bg-eclipse-twilight text-white border-eclipse-mist/60';
+
+          return `
+            <article
+              onpointerenter="if (event.pointerType === 'mouse') expandRoomFullscreen('${room.id}')"
+              onclick="expandRoomFullscreen('${room.id}')"
+              style="transform: rotateY(${idx * stepDeg}deg) translateZ(${radius}px);"
+              class="carousel-3d-card bg-eclipse-void p-5 flex flex-col justify-between group"
+            >
+              <div class="absolute inset-0 z-0">
+                <img
+                  src="${room.image}"
+                  onerror="this.src='https://placehold.co/600x800/0F0E47/FFFFFF?text=${encodeURIComponent(room.name)}'"
+                  alt="${room.name}"
+                  class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-eclipse-void/95 via-eclipse-twilight/35 to-eclipse-void/25"></div>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between gap-2">
+                <span class="rounded-full border px-3 py-1 text-[11px] font-bold shadow-md ${badgeStyle}">
+                  ${badgeText}
+                </span>
+                <span class="h-8 w-8 rounded-full bg-white text-eclipse-void flex items-center justify-center text-xs font-bold shadow-md">
+                  &#8599;
+                </span>
+              </div>
+
+              <div class="relative z-10 text-white">
+                <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-eclipse-mist">
+                  ${room.tier}
+                </span>
+                <h3 class="mt-0.5 font-display font-bold text-xl sm:text-2xl leading-tight text-white">
+                  ${room.name}
+                </h3>
+                <div class="mt-3 pt-2.5 border-t border-eclipse-mist/25 flex items-center justify-between">
+                  <span class="font-display font-bold text-lg text-eclipse-mist">${formatNaira(room.priceNaira)}<span class="font-sans text-[10px] font-normal text-white/75"> / night</span></span>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function startCarouselLoop() {
+      const ring = document.getElementById('carousel3dRing');
+      function tick() {
+        if (!isCarouselPaused && ring) {
+          carouselAngle = (carouselAngle - 0.16) % 360;
+          ring.style.transform = `rotateY(${carouselAngle}deg)`;
+        }
+        carouselRafId = requestAnimationFrame(tick);
+      }
+      if (!carouselRafId) {
+        carouselRafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function stepCarousel(deltaDeg) {
+      const ring = document.getElementById('carousel3dRing');
+      carouselAngle = (carouselAngle + deltaDeg) % 360;
+      if (ring) {
+        ring.style.transition = 'transform 600ms cubic-bezier(0.22, 1, 0.36, 1)';
+        ring.style.transform = `rotateY(${carouselAngle}deg)`;
+        setTimeout(() => {
+          ring.style.transition = '';
+        }, 620);
+      }
+    }
+
+    function expandRoomFullscreen(roomId) {
+      const room = HOTEL_DATA.rooms.find((r) => r.id === roomId);
+      if (!room) return;
+
+      isCarouselPaused = true;
+
+      const branchInfo = HOTEL_DATA.branches[room.branch];
+      document.getElementById('fsRoomImage').src = room.image;
+      document.getElementById('fsRoomBranchBadge').textContent = branchInfo.fullName;
+      document.getElementById('fsRoomAddress').textContent = branchInfo.address;
+      document.getElementById('fsRoomSpecs').textContent = room.specs;
+      document.getElementById('fsRoomTitle').textContent = room.name;
+      document.getElementById('fsRoomDesc').textContent = room.description;
+      document.getElementById('fsRoomPrice').textContent = formatNaira(room.priceNaira);
+
+      document.getElementById('fsRoomAmenities').innerHTML = room.amenities
+        .map(
+          (item) =>
+            `<span class="rounded-full border border-eclipse-mist/45 bg-eclipse-void/80 px-3.5 py-1 text-xs font-bold text-white backdrop-blur-md">${item}</span>`
+        )
+        .join('');
+
+      document.getElementById('fsReserveBtn').onclick = () => {
+        closeFullscreenRoom();
+        openBookingModal(room.branch, room.id);
+      };
+
+      document.getElementById('roomFullscreenOverlay').classList.add('is-open');
+    }
+
+    function closeFullscreenRoom() {
+      const overlay = document.getElementById('roomFullscreenOverlay');
+      if (!overlay.classList.contains('is-open')) return;
+      overlay.classList.remove('is-open');
+      isCarouselPaused = false;
+    }
+
+    /**
+     * INTERACTIVE NAIRA RESERVATION MODAL
+     */
+    function openBookingModal(branchOverride, roomIdOverride) {
+      resetModalForm();
+      setModalBranch(branchOverride || activeBranch, roomIdOverride);
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function setModalBranch(branch, preselectRoomId) {
+      modalBranch = branch;
+      const btnMain = document.getElementById('modalSelectMain');
+      const btnAnnex = document.getElementById('modalSelectAnnex');
+
+      if (branch === 'main') {
+        btnMain.className = 'rounded-2xl border-2 border-eclipse-slate bg-white p-3 text-left transition-all cursor-pointer shadow-sm';
+        btnAnnex.className = 'rounded-2xl border-2 border-eclipse-mist/40 bg-white/60 p-3 text-left transition-all cursor-pointer';
+      } else {
+        btnAnnex.className = 'rounded-2xl border-2 border-eclipse-slate bg-white p-3 text-left transition-all cursor-pointer shadow-sm';
+        btnMain.className = 'rounded-2xl border-2 border-eclipse-mist/40 bg-white/60 p-3 text-left transition-all cursor-pointer';
+      }
+
+      const branchRooms = HOTEL_DATA.rooms.filter((r) => r.branch === branch);
+      const dropdown = document.getElementById('modalRoomDropdown');
+      dropdown.innerHTML = branchRooms
+        .map((r) => `<option value="${r.id}" data-price="${r.priceNaira}">${r.name} — ${formatNaira(r.priceNaira)}/night</option>`)
+        .join('');
+
+      if (preselectRoomId) {
+        dropdown.value = preselectRoomId;
+      }
+      updateModalPricing();
+    }
+
+    function updateModalPricing() {
+      const dropdown = document.getElementById('modalRoomDropdown');
+      const opt = dropdown.options[dropdown.selectedIndex];
+      const nightly = opt ? Number(opt.getAttribute('data-price')) : 55000;
+
+      const d1 = document.getElementById('modalCheckIn').value;
+      const d2 = document.getElementById('modalCheckOut').value;
+      let nights = 1;
+      if (d1 && d2) {
+        const diff = (new Date(d2) - new Date(d1)) / (1000 * 60 * 60 * 24);
+        nights = diff > 0 ? Math.round(diff) : 1;
+      }
+
+      const subtotal = nightly * nights;
+      const branchLabel = HOTEL_DATA.branches[modalBranch].shortName;
+      document.getElementById('modalNightSummary').textContent = `${nights} Night${nights > 1 ? 's' : ''} • ${branchLabel}`;
+      document.getElementById('modalTotalNaira').textContent = formatNaira(subtotal);
+    }
+
+    function confirmModalReservation(e) {
+      e.preventDefault();
+      const dropdown = document.getElementById('modalRoomDropdown');
+      const roomLabel = dropdown.options[dropdown.selectedIndex].text.split(' — ')[0];
+      const branchInfo = HOTEL_DATA.branches[modalBranch];
+      const checkIn = document.getElementById('modalCheckIn').value;
+      const checkOut = document.getElementById('modalCheckOut').value;
+      const guestName = document.getElementById('modalGuestName').value;
+      const total = document.getElementById('modalTotalNaira').textContent;
+      const refCode = 'GIB-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('confirmationReceiptBody').innerHTML = `
+        <div class="flex justify-between"><span class="text-eclipse-twilight/70">Reference Code:</span><span class="font-bold text-eclipse-void">${refCode}</span></div>
+        <div class="flex justify-between"><span class="text-eclipse-twilight/70">Guest Name:</span><span class="font-bold text-eclipse-void">${guestName}</span></div>
+        <div class="flex justify-between"><span class="text-eclipse-twilight/70">Property:</span><span class="font-bold text-eclipse-void">${branchInfo.fullName}</span></div>
+        <div class="flex justify-between"><span class="text-eclipse-twilight/70">Address:</span><span class="font-medium text-eclipse-void text-right max-w-[230px]">${branchInfo.address}</span></div>
+        <div class="flex justify-between"><span class="text-eclipse-twilight/70">Room Category:</span><span class="font-bold text-eclipse-void">${roomLabel}</span></div>
+        <div class="flex justify-between"><span class="text-eclipse-twilight/70">Dates:</span><span class="font-medium text-eclipse-void">${checkIn} &rarr; ${checkOut}</span></div>
+        <div class="pt-2 border-t border-eclipse-slate/35 flex justify-between text-base"><span class="font-bold text-eclipse-void">Naira Subtotal:</span><span class="font-display font-extrabold text-xl text-eclipse-slate">${total}</span></div>
+      `;
+
+      document.getElementById('modalReservationForm').classList.add('hidden');
+      document.getElementById('modalConfirmationView').classList.remove('hidden');
+    }
+
+    function resetModalForm() {
+      document.getElementById('modalReservationForm').classList.remove('hidden');
+      document.getElementById('modalConfirmationView').classList.add('hidden');
+    }
+
+    function sendReservationToWhatsApp() {
+      const dropdown = document.getElementById('modalRoomDropdown');
+      const roomLabel = dropdown.options[dropdown.selectedIndex].text.split(' — ')[0];
+      const branchInfo = HOTEL_DATA.branches[modalBranch];
+      const checkIn = document.getElementById('modalCheckIn').value;
+      const checkOut = document.getElementById('modalCheckOut').value;
+      const total = document.getElementById('modalTotalNaira').textContent;
+
+      const text = encodeURIComponent(
+        `Hello Grand Ibro Reservations, I would like to reserve:\n• Property: ${branchInfo.fullName} (${branchInfo.address})\n• Room: ${roomLabel}\n• Check-in: ${checkIn}\n• Check-out: ${checkOut}\n• Subtotal: ${total}`
+      );
+      window.open(`https://wa.me/2348000000000?text=${text}`, '_blank', 'noopener');
+    }
+
+    function openWhatsAppConcierge() {
+      const branchInfo = HOTEL_DATA.branches[activeBranch];
+      const text = encodeURIComponent(
+        `Hello Grand Ibro Concierge, I have an inquiry regarding ${branchInfo.fullName} (${branchInfo.address}).`
+      );
+      window.open(`https://wa.me/2348000000000?text=${text}`, '_blank', 'noopener');
+    }
+
+    function copyBranchAddress() {
+      const addr = HOTEL_DATA.branches[activeBranch].address;
+      const input = document.createElement('input');
+      input.value = addr;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+
+      const btnText = document.getElementById('copyAddrBtnText');
+      btnText.textContent = 'Address Copied!';
+      showToast(`Copied: ${addr}`);
+      setTimeout(() => {
+        btnText.textContent = 'Copy Street Address';
+      }, 2200);
+    }
+
+    function handleFooterInquiry(e) {
+      e.preventDefault();
+      const email = document.getElementById('footerEmailInput').value;
+      document.getElementById('footerEmailInput').value = '';
+      showToast(`Corporate tariff sheet queued for ${email}`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    /**
+     * MULTI-LAYER HERO PARALLAX & SCROLL REVEAL ENGINE
+     */
+    function initMotionSystem() {
+      document.querySelectorAll('[data-hero-stagger]').forEach((el) => {
+        const order = Number(el.getAttribute('data-hero-stagger')) || 0;
+        setTimeout(() => el.classList.add('is-visible'), 180 + order * 115);
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: '0px 0px -60px 0px' }
+      );
+
+      document.querySelectorAll('.reveal-left, .reveal-right, .reveal-up').forEach((el) => {
+        revealObserver.observe(el);
+      });
+
+      const bgLayer = document.getElementById('heroParallaxBg');
+      const watermarkLayer = document.getElementById('heroParallaxWatermark');
+      const fgLayer = document.getElementById('heroParallaxFg');
+      const editorialHeading = document.getElementById('editorialIlluminatedHeading');
+      const illumWords = editorialHeading ? editorialHeading.querySelectorAll('.illum-word') : [];
+
+      let ticking = false;
+      function onScrollFrame() {
+        const scrollY = window.scrollY;
+        const vh = window.innerHeight;
+
+        if (scrollY < vh * 1.25) {
+          if (bgLayer) bgLayer.style.transform = `translate3d(0, ${scrollY * 0.34}px, 0)`;
+          if (watermarkLayer) watermarkLayer.style.transform = `translate3d(0, ${scrollY * 0.18}px, 0)`;
+          if (fgLayer) fgLayer.style.transform = `translate3d(0, ${scrollY * -0.08}px, 0)`;
+        }
+
+        if (editorialHeading && illumWords.length > 0) {
+          const rect = editorialHeading.getBoundingClientRect();
+          const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.45)));
+          illumWords.forEach((word, i) => {
+            const threshold = i / illumWords.length;
+            word.style.opacity = progress >= threshold ? '1' : '0.32';
+          });
+        }
+
+        ticking = false;
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(onScrollFrame);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+      onScrollFrame();
+    }
+
+    window.addEventListener('resize', () => {
+      render3DCarousel();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initDates();
+      setActiveBranch('main', false);
+      filterRooms('all');
+      startCarouselLoop();
+      initMotionSystem();
+    });
+  </script>
+</body>
+</html>
